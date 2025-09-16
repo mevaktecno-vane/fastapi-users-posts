@@ -1,0 +1,10 @@
+version: "3.9"
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000" # expone el puerto 8000 del contenedor al 8000 del host
+    environment:
+      - DATABASE_URL=sqlite:////data/app.db # ruta de la base SQLite dentro del contenedor
+    volumes:
+      - ./.data:/data # carpeta local ./data montada en /data dentro del contenedor

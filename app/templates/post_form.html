@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Post</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; }
+    form { max-width: 460px; padding: 1.25rem; border: 1px solid #ddd; border-radius: 12px; }
+    label { display:block; margin: 0.5rem 0 0.25rem; font-weight: 600; }
+    input, textarea { width:100%; padding:0.6rem; border:1px solid #bbb; border-radius:8px; }
+    textarea { resize: vertical; min-height: 100px; }
+    button { margin-top: 1rem; padding: 0.7rem 1rem; border:0; border-radius:10px; cursor:pointer; }
+    button.primary { background: #1f6feb; color:#fff; }
+  </style>
+</head>
+<body>
+  <h2>Crear Post</h2>
+  <form method="post" action="/posts">
+    <label for="title">Título</label>
+    <input id="title" name="title" minlength="3" maxlength="100" required />
+
+    <label for="content">Contenido</label>
+    <textarea id="content" name="content" minlength="10" maxlength="1000" required></textarea>
+
+    <label for="date">Fecha</label>
+    <input id="date" name="date" type="date" required />
+
+    <button class="primary" type="submit">Guardar</button>
+  </form>
+
+  <p style="margin-top:1rem;">También podés usar la API JSON:</p>
+  <pre>POST /api/posts
+'{"title": "Mi primer post", "content": "Este es el contenido del post.", "date": "2025-09-15"}'</pre>
+</body>
+</html>
